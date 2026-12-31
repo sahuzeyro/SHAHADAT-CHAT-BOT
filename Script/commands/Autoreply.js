@@ -32,14 +32,14 @@ module.exports.handleEvent = async function ({ api, event }) {
     : author.whatsapp;
 
   const responses = {
-    "miss you": "অরেক বেডারে Miss না করে xan মেয়ে হলে বস সাহু রে হাঙ্গা করো😶👻😘",
-    "miss u too": "হুম আমি ও তোমাকে Miss করি... কিন্তু সাহু বস বেশি করে 😏💖",
+    "miss you": `অরেক বেডারে Miss না করে xan মেয়ে হলে বস ${author.nickName} রে হাঙ্গা করো😶👻😘`,
+    "miss u too": `হুম আমি ও তোমাকে Miss করি... কিন্তু ${author.nickName} বস বেশি করে 😏💖`,
     "kiss de": "কিস দিস না তোর মুখে দূর গন্ধ কয়দিন ধরে দাঁত ব্রাশ করিস নাই🤬",
     "hi": "এত হাই-হ্যালো কর ক্যান প্রিও..!😜🫵",
     "bc": "SAME TO YOU😊",
     "pro": "Khud k0o KYa LeGend SmJhTi Hai 😂",
     "good morning": "GOOD MORNING দাত ব্রাশ করে খেয়ে নেও😚",
-    "good night": "Sweet Dream babu… তবে আগে সাহু বস কে GN বলে নিও 😏💤",
+    "good night": `Sweet Dream babu… তবে আগে ${author.nickName} বস কে GN বলে নিও 😏💤`,
     "tor ball": "~ এখনো বাল উঠে নাই নাকি তোমার?? 🤖",
     "sahu": "উনি এখন কাজে বিজি আছে কি বলবেন আমাকে বলতে পারেন..!😘",
     "owner": `‎[𝐎𝐖𝐍𝐄𝐑:☞ ${author.name} ☜\nFacebook: ${fbOwnerLink}\nWhatsApp: ${waOwnerText}`,
@@ -49,9 +49,9 @@ module.exports.handleEvent = async function ({ api, event }) {
     "Assalamualaikum": "Walaikumassalam❤️‍🩹",
     "fork": "https://gitlab.com/shahadat-sahu/SHAHADAT-CHAT-BOT.git",
     "kiss me": "তুমি পঁচা তোমাকে কিস দিবো না 🤭",
-    "thanks": "এতো ধন্যবাদ না দিয়ে আমার বস সাহু রে তোর গার্লফ্রেন্ড টা দিয়ে দে..!🐸🥵",
-    "i love you": "মেয়ে হলে আমার বস সাহু এর ইনবক্সে এখুনি গুঁতা দিন🫢😻",
-    "love you": "ভালোবাসা নামক আবলামী করতে চাইলে Boss সাহু এর ইনবক্সে গুতা দিন 😘",
+    "thanks": `এতো ধন্যবাদ না দিয়ে আমার বস ${author.nickName} রে তোর গার্লফ্রেন্ড টা দিয়ে দে..!🐸🥵`,
+    "i love you": `মেয়ে হলে আমার বস ${author.nickName} এর ইনবক্সে এখুনি গুঁতা দিন🫢😻`,
+    "love you": `ভালোবাসা নামক আবলামী করতে চাইলে Boss ${author.nickName} এর ইনবক্সে গুতা দিন 😘`,
     "by": "কিরে তুই কই যাস কোন মেয়ের সাথে চিপায় যাবি..!🌚🌶️",
     "ami shahadat": "হ্যা বস কেমন আছেন..?☺️",
     "bot er baccha": "আমার বাচ্চা তো তোমার গার্লফ্রেন্ডের পেটে..!!🌚⛏️",
@@ -61,15 +61,15 @@ module.exports.handleEvent = async function ({ api, event }) {
     "heda": "এতো রাগ শরীরের জন্য ভালো না 🥰",
     "lol": "ভাই তুই এত হাসিস না..!🌚🤣",
     "kire ki koros": "তোমার কথা ভাবতে ছি জানু 😚",
-    "ki koros": "বস সাহু এর সাথে প্রেমে ব্যস্ত আছি 😏💘",
+    "ki koros": `বস ${author.nickName} এর সাথে প্রেমে ব্যস্ত আছি 😏💘`,
     "kire bot": "হ্যাঁ, বস কেমন আছেন আপনার ওই খানে উম্মাহ 😘😽🙈",
-    "valo aso": "হ্যাঁ রে প্রিও, বস সাহু এর দোয়ায় ভালো আছি 😌💞",
+    "valo aso": `হ্যাঁ রে প্রিও, বস ${author.nickName} এর দোয়ায় ভালো আছি 😌💞`,
     "pagol": "হুম পাগল, কিন্তু তোমারই পাগল 😏😂",
-    "breakup": "চিন্তা করিস না… সাহু বস তো আছেই তোকে নতুন জন দিয়া দিবে 😎🔥",
-    "tui ke": "আমি তোর বস সাহু এর ChatBot 😏",
+    "breakup": `চিন্তা করিস না… ${author.nickName} বস তো আছেই তোকে নতুন জন দিয়া দিবে 😎🔥`,
+    "tui ke": `আমি তোর বস ${author.nickName} এর ChatBot 😏`,
     "umm": "এতো Umm কেনো জানু… কিছু বলবা? 😉",
     "hmm": "Hmmm কিসের হুমম জানু 🥵",
-    "lovely": "Love করলে সরাসরি সাহু বস কে বল জানু 😻🔥"
+    "lovely": `Love করলে সরাসরি ${author.nickName} বস কে বল জানু 😻🔥`
   };
 
   if (!responses[msg]) return;
