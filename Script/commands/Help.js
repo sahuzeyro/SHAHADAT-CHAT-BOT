@@ -1,7 +1,7 @@
 const fs = require("fs-extra");
 const request = require("request");
 const path = require("path");
-const { getAuthor, styleName } = require("../../utils/author");
+const { getAuthor } = require("../../utils/author");
 
 module.exports.config = {
   name: "help",
@@ -241,7 +241,7 @@ ${msg}
 ┃ 🤖 Bot Name:
 ┃ ${botName}
 ┃ 🔰 Owner:
-┃ ${styleName(getAuthor().name)}
+┃ ${getAuthor().name}
 ╰━━━━━━━━━━━━━━━━╯`;
 
   sendMessage(

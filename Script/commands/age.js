@@ -1,4 +1,4 @@
-const { getBotName, styleName } = require("../../utils/author");
+const { getBotName } = require("../../utils/author");
 
 module.exports = {
   config: {
@@ -95,7 +95,7 @@ module.exports = {
 ┃❖ ${totalDays} Days
 ┃❖ ${totalHours} Hours
 ┣━━━━━━━━━━━━━━━━❂
-┃  𝗖𝗿𝗲𝗮𝘁𝗲𝗱 𝗯𝘆: ─꯭─⃝‌‌${styleName(getBotName())}
+┃  𝗖𝗿𝗲𝗮𝘁𝗲𝗱 𝗯𝘆: ─꯭─⃝‌‌${getBotName()}
 ┗━━━━━━━━━━━━━━━━❂`,
         attachment: fs.createReadStream(avatarPath)
       };

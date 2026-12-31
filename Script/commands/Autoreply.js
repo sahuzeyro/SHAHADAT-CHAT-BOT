@@ -1,5 +1,5 @@
 const axios = require("axios");
-const { getAuthor, getBotName, styleName } = require("../../utils/author");
+const { getAuthor, getBotName } = require("../../utils/author");
 
 const apiList = "https://gitlab.com/shahadat-sahu/sahu-api/-/raw/main/API.json";
 
@@ -55,7 +55,7 @@ module.exports.handleEvent = async function ({ api, event }) {
     "by": "কিরে তুই কই যাস কোন মেয়ের সাথে চিপায় যাবি..!🌚🌶️",
     "ami shahadat": "হ্যা বস কেমন আছেন..?☺️",
     "bot er baccha": "আমার বাচ্চা তো তোমার গার্লফ্রেন্ডের পেটে..!!🌚⛏️",
-    "tor nam ki": `MY NAME IS ─꯭─⃝‌‌${styleName(getBotName())}💖`,
+    "tor nam ki": `MY NAME IS ─꯭─⃝‌‌${getBotName()}💖`,
     "pic de": "এন থেকে সর দুরে গিয়া মর😒",
     "heda": "এতো রাগ শরীরের জন্য ভালো না 🥰",
     "lol": "ভাই তুই এত হাসিস না..!🌚🤣",

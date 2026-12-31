@@ -31,7 +31,7 @@ module.exports.run = async function ({
 
   const config = require(configPath);
 
-  const { getAuthor, styleName, withoutScheme } = require("../../utils/author");
+  const { getAuthor, withoutScheme } = require("../../utils/author");
 
   const author = getAuthor(config);
 
@@ -77,7 +77,7 @@ module.exports.run = async function ({
 
 ╭⭓ ⪩ 𝗢𝗪𝗡𝗘𝗥 𝗜𝗡𝗙𝗢 ⪨
 │
-├─ 👑 𝗡𝗮𝗺𝗲 : ${styleName(author.name)}
+├─ 👑 𝗡𝗮𝗺𝗲 : ${author.name}
 ├─ 📲 𝗙𝗮𝗰𝗲𝗯𝗼𝗼𝗸 :
 │ ${facebookDisplay}
 ├─ 💌 𝗠𝗲𝘀𝘀𝗲𝗻𝗴𝗲𝗿 :

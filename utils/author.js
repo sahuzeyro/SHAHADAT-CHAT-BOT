@@ -16,19 +16,6 @@ function toPhotos(value) {
   return single ? [single] : [];
 }
 
-const STYLE_RANGES = {
-  sansBold: {
-    upper: 0x1d5d4,
-    lower: 0x1d5ee,
-    digit: 0x1d7ec
-  },
-  serifBold: {
-    upper: 0x1d400,
-    lower: 0x1d41a,
-    digit: 0x1d7ce
-  }
-};
-
 module.exports.getAuthor = function (config) {
   const cfg = config || global.config || {};
 
@@ -70,37 +57,8 @@ module.exports.getAuthor = function (config) {
 module.exports.getBotName = function () {
   const cfg = global.config || {};
   const raw = toText(cfg.BOTNAME) || toText(cfg.botName);
-  const plain = raw ? raw.normalize("NFKC").trim() : "";
 
-  if (!plain) return "Shahadat Chat Bot";
-
-  return plain
-    .split(/\s+/)
-    .map(function (word) {
-      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    })
-    .join(" ");
-};
-
-module.exports.styleName = function (text, style) {
-  if (style === undefined) style = "serifBold";
-
-  const range = STYLE_RANGES[style];
-  if (!range) return toText(text);
-
-  return toText(text).replace(/[A-Za-z0-9]/g, function (ch) {
-    const code = ch.charCodeAt(0);
-
-    if (code >= 65 && code <= 90) {
-      return String.fromCodePoint(range.upper + (code - 65));
-    }
-
-    if (code >= 97 && code <= 122) {
-      return String.fromCodePoint(range.lower + (code - 97));
-    }
-
-    return String.fromCodePoint(range.digit + (code - 48));
-  });
+  return raw || "Shahadat Chat Bot";
 };
 
 module.exports.withoutScheme = function (url) {

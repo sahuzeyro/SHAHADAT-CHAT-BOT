@@ -20,7 +20,7 @@ module.exports.run = async ({ event, api, args }) => {
     { name: "5", map: negative() },
     { name: "6", map: italicBold() },
     { name: "7", map: sansBold() },
-    { name: "8", map: serifBold() },
+    { name: "8", map: serif() },
     { name: "9", map: fraktur() },
     { name: "10", map: doubleStruck() }
   ];
@@ -88,7 +88,7 @@ function sansBold() {
   return gen("𝗔", "𝗭", "𝗮", "𝘇", "𝟬");
 }
 
-function serifBold() {
+function serif() {
   return gen("𝐀", "𝐙", "𝐚", "𝐳", "𝟎");
 }
 

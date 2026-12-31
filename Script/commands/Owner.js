@@ -1,6 +1,6 @@
 const request = require("request");
 const fs = require("fs-extra");
-const { getAuthor, styleName, withoutScheme } = require("../../utils/author");
+const { getAuthor, withoutScheme } = require("../../utils/author");
 
 module.exports.config = {
   name: "owner",
@@ -21,13 +21,13 @@ module.exports.run = async function ({ api, event }) {
   const info = `
 👑 𝗢𝗪𝗡𝗘𝗥 𝗜𝗡𝗙𝗢
 
-👤 𝗡𝗮𝗺𝗲: ${styleName(author.name, "sansBold")}
-🧸 𝗡𝗶𝗰𝗸 𝗡𝗮𝗺𝗲: ${styleName(author.nickName, "sansBold")}
-🎂 𝗔𝗴𝗲: ${styleName(author.age, "sansBold")}
-💘 𝗥𝗲𝗹𝗮𝘁𝗶𝗼𝗻: ${styleName(author.relationalStatus, "sansBold")}
-🎓 𝗣𝗿𝗼𝗳𝗲𝘀𝘀𝗶𝗼𝗻: ${styleName(author.profession, "sansBold")}
-📚 𝗘𝗱𝘂𝗰𝗮𝘁𝗶𝗼𝗻: ${styleName(author.education, "sansBold")}
-🏡 𝗔𝗱𝗱𝗿𝗲𝘀𝘀: ${styleName(author.location, "sansBold")}
+👤 𝗡𝗮𝗺𝗲: ${author.name}
+🧸 𝗡𝗶𝗰𝗸 𝗡𝗮𝗺𝗲: ${author.nickName}
+🎂 𝗔𝗴𝗲: ${author.age}
+💘 𝗥𝗲𝗹𝗮𝘁𝗶𝗼𝗻: ${author.relationalStatus}
+🎓 𝗣𝗿𝗼𝗳𝗲𝘀𝘀𝗶𝗼𝗻: ${author.profession}
+📚 𝗘𝗱𝘂𝗰𝗮𝘁𝗶𝗼𝗻: ${author.education}
+🏡 𝗔𝗱𝗱𝗿𝗲𝘀𝘀: ${author.location}
 
 🔗 𝗖𝗢𝗡𝗧𝗔𝗖𝗧 𝗟𝗜𝗡𝗞𝗦
 

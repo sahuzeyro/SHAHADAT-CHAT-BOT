@@ -1,6 +1,6 @@
 const fs = require("fs-extra");
 const request = require("request");
-const { getAuthor, styleName } = require("../../utils/author");
+const { getAuthor } = require("../../utils/author");
 
 module.exports.config = {
   name: "helpall",
@@ -40,7 +40,7 @@ ${allCommands.map(cmd => `║ ➔ ${cmd}`).join("\n")}
 ╠══🔰 𝐁𝐎𝐓 𝐈𝐍𝐅𝐎 🔰══╣
 ║ 🤖 𝐁𝐨𝐭: ${botName}
 ║ 👑 𝐎𝐰𝐧𝐞𝐫:
-║ ${styleName(author.name)}
+║ ${author.name}
 ║ 📦 𝐂𝐨𝐦𝐦𝐚𝐧𝐝𝐬: ${allCommands.length}
 ╚═══════════════╝`;
 
