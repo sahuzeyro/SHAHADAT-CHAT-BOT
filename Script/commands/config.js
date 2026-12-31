@@ -1,3 +1,5 @@
+const { getBotName } = require("../../utils/author");
+
 module.exports.config = {
 	name: "config",
 	version: "1.0.0",
@@ -824,7 +826,7 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
 module.exports.run = async ({ event, api }) => {
   const { threadID, messageID, senderID } = event;
   
-  api.sendMessage("⚙️⚙️─꯭─⃝‌‌𝐒𝐡𝐚𝐡𝐚𝐝𝐚𝐭 𝐂𝐡𝐚𝐭 𝐁𝐨𝐭 Command List ⚙️⚙️"
+  api.sendMessage(`⚙️⚙️─꯭─⃝‌‌${getBotName()} Command List ⚙️⚙️`
      + "\n[01] Edit bot bio"
      + "\n[02] Edit bot nicknames"
      + "\n[03] View pending messages"

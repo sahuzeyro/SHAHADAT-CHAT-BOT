@@ -1,6 +1,7 @@
 const fs = require("fs-extra");
 const request = require("request");
 const path = require("path");
+const { getAuthor } = require("../../utils/author");
 
 module.exports.config = {
   name: "help",
@@ -29,12 +30,9 @@ module.exports.languages = {
   }
 };
 
-const helpImages = [
-  "https://i.imgur.com/cwd64Av.jpeg",
-  "https://i.imgur.com/hPtliXo.jpeg",
-  "https://i.imgur.com/L7txp4M.jpeg",
-  "https://i.imgur.com/5dG8PS5.jpeg"
-];
+function getHelpImages() {
+  return getAuthor().photos;
+}
 
 function getPrefix(threadID) {
   const threadSetting =
@@ -56,6 +54,13 @@ function getBotName() {
 }
 
 function downloadImage(callback) {
+  const helpImages = getHelpImages();
+
+  if (!helpImages.length) {
+    callback(null);
+    return;
+  }
+
   const randomUrl =
     helpImages[Math.floor(Math.random() * helpImages.length)];
 
@@ -83,14 +88,18 @@ function sendMessage(api, event, text) {
   );
 
   downloadImage(file => {
+    const payload = file
+      ? {
+          body: text,
+          attachment: fs.createReadStream(file)
+        }
+      : { body: text };
+
     api.sendMessage(
-      {
-        body: text,
-        attachment: fs.createReadStream(file)
-      },
+      payload,
       event.threadID,
       () => {
-        if (fs.existsSync(file)) {
+        if (file && fs.existsSync(file)) {
           fs.unlinkSync(file);
         }
       },
@@ -126,7 +135,7 @@ function getCommandInfo(command, prefix, botName) {
 
 ⚙️ 𝗣𝗿𝗲𝗳𝗶𝘅: ${prefix}
 🤖 𝗕𝗼𝘁 𝗡𝗮𝗺𝗲: ${botName}
-🌸 𝗢𝘄𝗻𝗲𝗿: SHAHADAT SAHU`;
+🌸 𝗢𝘄𝗻𝗲𝗿: ${getAuthor().name}`;
 }
 
 module.exports.run = function ({
@@ -232,7 +241,7 @@ ${msg}
 ┃ 🤖 Bot Name:
 ┃ ${botName}
 ┃ 🔰 Owner:
-┃ 𝐒𝐇𝐀𝐇𝐀𝐃𝐀𝐓 𝐒𝐀𝐇𝐔
+┃ ${getAuthor().name}
 ╰━━━━━━━━━━━━━━━━╯`;
 
   sendMessage(

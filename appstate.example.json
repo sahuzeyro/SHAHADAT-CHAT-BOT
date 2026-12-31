@@ -1,0 +1,47 @@
+[
+  {
+    "key": "c_user",
+    "value": "YOUR_USER_ID",
+    "domain": ".facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2024-01-01T00:00:00.000Z",
+    "lastAccessedSession": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "key": "xs",
+    "value": "YOUR_XS_COOKIE_VALUE",
+    "domain": ".facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2024-01-01T00:00:00.000Z",
+    "lastAccessedSession": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "key": "sb",
+    "value": "YOUR_SB_COOKIE_VALUE",
+    "domain": ".facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2024-01-01T00:00:00.000Z",
+    "lastAccessedSession": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "key": "datr",
+    "value": "YOUR_DATR_COOKIE_VALUE",
+    "domain": ".facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2024-01-01T00:00:00.000Z",
+    "lastAccessedSession": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "key": "fr",
+    "value": "YOUR_FR_COOKIE_VALUE",
+    "domain": ".facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2024-01-01T00:00:00.000Z",
+    "lastAccessedSession": "2024-01-01T00:00:00.000Z"
+  }
+]

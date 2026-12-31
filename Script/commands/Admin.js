@@ -2,6 +2,7 @@ const axios = require("axios");
 const request = require("request");
 const fs = require("fs-extra");
 const moment = require("moment-timezone");
+const { getAuthor } = require("../../utils/author");
 
 module.exports.config = {
  name: "admin",
@@ -16,29 +17,29 @@ module.exports.config = {
 };
 
 module.exports.run = async function({ api, event }) {
+ const author = getAuthor();
  const time = moment().tz("Asia/Dhaka").format("DD/MM/YYYY hh:mm:ss A");
 
- const callback = () => api.sendMessage({
- body: `
+ const body = `
 ┌───────────────⭓
 │ 𝗢𝗪𝗡𝗘𝗥 𝗗𝗘𝗧𝗔𝗜𝗟𝗦
 ├───────────────
-│👤 𝐍𝐚𝐦𝐞 : SHAHADAT SAHU
-│🚹 𝐆𝐞𝐧𝐝𝐞𝐫 : Maile
-│❤️ 𝐑𝐞𝐥𝐚𝐭𝐢𝐨𝐧 : Single
-│🎂 𝐀𝐠𝐞 : 18+
-│🕌 𝐑𝐞𝐥𝐢𝐠𝐢𝐨𝐧 : Islam
-│🎓 𝐄𝐝𝐮𝐜𝐚𝐭𝐢𝐨𝐧 : HSC (2026)
-│🏡 𝐀𝐝𝐝𝐫𝐞𝐬𝐬 : Khagrachori 
+│👤 𝐍𝐚𝐦𝐞 : ${author.name}
+│🚹 𝐆𝐞𝐧𝐝𝐞𝐫 : ${author.gender}
+│❤️ 𝐑𝐞𝐥𝐚𝐭𝐢𝐨𝐧 : ${author.relationalStatus}
+│🎂 𝐀𝐠𝐞 : ${author.age}
+│🕌 𝐑𝐞𝐥𝐢𝐠𝐢𝐨𝐧 : ${author.religion}
+│🎓 𝐄𝐝𝐮𝐜𝐚𝐭𝐢𝐨𝐧 : ${author.education}
+│🏡 𝐀𝐝𝐝𝐫𝐞𝐬𝐬 : ${author.location}
 └───────────────⭓
 
 ┌───────────────⭓
 │ 𝗖𝗢𝗡𝗧𝗔𝗖𝗧 𝗟𝗜𝗡𝗞𝗦
 ├───────────────
 │📘 𝗙𝗮𝗰𝗲𝗯𝗼𝗼𝗸:
-│https://fb.com/Uhasbbz
+│${author.facebook}
 │💬 𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽:
-│https://wa.me/01882333052
+│${author.whatsapp}
 └───────────────⭓
 
 ┌───────────────⭓
@@ -46,11 +47,20 @@ module.exports.run = async function({ api, event }) {
 ├───────────────
 │ ${time}
 └───────────────⭓
- `,
+ `;
+
+ const photoUrl = author.photos[0];
+
+ if (!photoUrl) {
+ return api.sendMessage({ body }, event.threadID);
+ }
+
+ const callback = () => api.sendMessage({
+ body,
  attachment: fs.createReadStream(__dirname + "/cache/owner.jpg")
  }, event.threadID, () => fs.unlinkSync(__dirname + "/cache/owner.jpg"));
 
- return request("https://i.imgur.com/cwd64Av.jpeg")
+ return request(photoUrl)
  .pipe(fs.createWriteStream(__dirname + '/cache/owner.jpg'))
  .on('close', () => callback());
 };

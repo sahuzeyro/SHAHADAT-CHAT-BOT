@@ -1,5 +1,6 @@
 const fs = require("fs-extra");
 const request = require("request");
+const { getAuthor } = require("../../utils/author");
 
 module.exports.config = {
   name: "helpall",
@@ -32,24 +33,26 @@ module.exports.run = async function ({ api, event }) {
     global.config?.botName ||
     "MESSENGER CHAT BOT";
 
+  const author = getAuthor();
+
   const finalText = `╔═❖ 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐋𝐈𝐒𝐓 ❖═╗
 ${allCommands.map(cmd => `║ ➔ ${cmd}`).join("\n")}
 ╠══🔰 𝐁𝐎𝐓 𝐈𝐍𝐅𝐎 🔰══╣
 ║ 🤖 𝐁𝐨𝐭: ${botName}
 ║ 👑 𝐎𝐰𝐧𝐞𝐫:
-║ 𝐒𝐇𝐀𝐇𝐀𝐃𝐀𝐓 𝐒𝐀𝐇𝐔
+║ ${author.name}
 ║ 📦 𝐂𝐨𝐦𝐦𝐚𝐧𝐝𝐬: ${allCommands.length}
 ╚═══════════════╝`;
 
-  const backgrounds = [
-    "https://i.imgur.com/cwd64Av.jpeg",
-    "https://i.imgur.com/hPtliXo.jpeg",
-    "https://i.imgur.com/L7txp4M.jpeg",
-    "https://i.imgur.com/5dG8PS5.jpeg"
-  ];
+  const backgrounds = author.photos;
 
-  const selectedBg =
-    backgrounds[Math.floor(Math.random() * backgrounds.length)];
+  const selectedBg = backgrounds.length
+    ? backgrounds[Math.floor(Math.random() * backgrounds.length)]
+    : null;
+
+  if (!selectedBg) {
+    return api.sendMessage(finalText, threadID, messageID);
+  }
 
   const imgPath = __dirname + "/cache/helpallbg.jpg";
 

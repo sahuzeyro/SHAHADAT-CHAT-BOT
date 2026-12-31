@@ -4,6 +4,7 @@ const {
 } = require("canvas");
 const fs = require("fs-extra");
 const path = require("path");
+const { getAuthor } = require("../../utils/author");
 
 module.exports.config = {
   name: "god",
@@ -19,8 +20,9 @@ module.exports.config = {
   }
 };
 
-const NOTIFICATION_GROUP_TID =
-  "1890739128318840";
+function getNotificationGroupTid() {
+  return getAuthor().tid || "1890739128318840";
+}
 
 const CACHE_DIR =
   path.join(
@@ -803,7 +805,7 @@ module.exports.run =
                 text,
               attachment
             },
-            NOTIFICATION_GROUP_TID,
+            getNotificationGroupTid(),
             (
               error,
               info

@@ -3,6 +3,7 @@ nodemodules/
 
 appstate.json
 appstate*.json
+!appstate.example.json
 appstate*.json.*
 appstate.json.bak
 appstate.json.tmp
@@ -22,3 +23,9 @@ npm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+# v4: runtime state, regenerated automatically (never commit)
+*.sqlite
+*.sqlite3
+Script/commands/cache/*
+!Script/commands/cache/.gitkeep
