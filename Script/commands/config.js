@@ -826,7 +826,7 @@ module.exports.handleReply = async function({ api, event, handleReply }) {
 module.exports.run = async ({ event, api }) => {
   const { threadID, messageID, senderID } = event;
   
-  api.sendMessage(`⚙️⚙️─꯭─⃝‌‌${styleName(getBotName(), "serifBold")} Command List ⚙️⚙️`
+  api.sendMessage(`⚙️⚙️─꯭─⃝‌‌${styleName(getBotName())} Command List ⚙️⚙️`
      + "\n[01] Edit bot bio"
      + "\n[02] Edit bot nicknames"
      + "\n[03] View pending messages"

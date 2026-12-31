@@ -83,6 +83,8 @@ module.exports.getBotName = function () {
 };
 
 module.exports.styleName = function (text, style) {
+  if (style === undefined) style = "serifBold";
+
   const range = STYLE_RANGES[style];
   if (!range) return toText(text);
 

@@ -1210,8 +1210,7 @@ module.exports.run =
 
             const firstNameStyled = styleName(
                 firstNameRaw.charAt(0).toUpperCase() +
-                    firstNameRaw.slice(1).toLowerCase(),
-                "serifBold"
+                    firstNameRaw.slice(1).toLowerCase()
             );
 
             const messageBody =
@@ -1234,7 +1233,7 @@ ${botPrefix}Admin
 ➤𝐖𝐡𝐚𝐭𝐬𝐀𝐩𝐩: ${author.whatsapp}
 
 ❖⋆═══════════════════════⋆❖
-          𝐁𝐨𝐭 𝐎𝐰𝐧𝐞𝐫 ➢ ${styleName(author.name, "serifBold")}`;
+          𝐁𝐨𝐭 𝐎𝐰𝐧𝐞𝐫 ➢ ${styleName(author.name)}`;
 
             return api.sendMessage(
                 {

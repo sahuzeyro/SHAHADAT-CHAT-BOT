@@ -241,7 +241,7 @@ ${msg}
 ┃ 🤖 Bot Name:
 ┃ ${botName}
 ┃ 🔰 Owner:
-┃ ${styleName(getAuthor().name, "serifBold")}
+┃ ${styleName(getAuthor().name)}
 ╰━━━━━━━━━━━━━━━━╯`;
 
   sendMessage(
