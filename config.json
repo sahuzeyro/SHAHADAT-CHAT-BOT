@@ -1,25 +1,5 @@
 {
   "Author": "SHAHADAT SAHU",
-  "AuthorName": "SHAHADAT SAHU",
-  "AuthorNickName": "SAHU",
-  "AuthorUid": "100044713412032",
-  "AuthorTid": "1890739128318840",
-  "AuthorGender": "Male",
-  "AuthorReligion": "Islam",
-  "AuthorAge": "18+",
-  "AuthorRelationalStatus": "Single",
-  "AuthorProfession": "Student",
-  "AuthorEducation": "HSC",
-  "AuthorLocation": "Khagrachari",
-  "AuthorFacebook": "https://fb.com/100044713412032",
-  "AuthorMessenger": "https://m.me/100044713412032",
-  "AuthorWhatsApp": "https://wa.me/8801882333052",
-  "AuthorPhotos": [
-    "https://i.imgur.com/cwd64Av.jpeg",
-    "https://i.imgur.com/hPtliXo.jpeg",
-    "https://i.imgur.com/L7txp4M.jpeg",
-    "https://i.imgur.com/5dG8PS5.jpeg"
-  ],
   "version": "3.0.0",
   "language": "en",
   "adminOnly": false,
@@ -49,6 +29,26 @@
   ],
   "DEVELOPER": [
     "100044713412032"
+  ],
+  "AuthorName": "SHAHADAT SAHU",
+  "AuthorNickName": "SAHU",
+  "AuthorUid": "100044713412032",
+  "AuthorTid": "1890739128318840",
+  "AuthorGender": "Male",
+  "AuthorReligion": "Islam",
+  "AuthorAge": "18+",
+  "AuthorRelationalStatus": "Single",
+  "AuthorProfession": "Student",
+  "AuthorEducation": "HSC",
+  "AuthorLocation": "Khagrachari",
+  "AuthorFacebook": "https://fb.com/100044713412032",
+  "AuthorMessenger": "https://m.me/100044713412032",
+  "AuthorWhatsApp": "https://wa.me/8801882333052",
+  "AuthorPhotos": [
+    "https://i.imgur.com/cwd64Av.jpeg",
+    "https://i.imgur.com/hPtliXo.jpeg",
+    "https://i.imgur.com/L7txp4M.jpeg",
+    "https://i.imgur.com/5dG8PS5.jpeg"
   ],
   "APPSTATEPATH": "appstate.json",
   "FCAOption": {
