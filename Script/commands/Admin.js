@@ -29,7 +29,7 @@ module.exports.run = async function({ api, event }) {
 │❤️ 𝐑𝐞𝐥𝐚𝐭𝐢𝐨𝐧 : ${author.relationalStatus}
 │🎂 𝐀𝐠𝐞 : ${author.age}
 │🕌 𝐑𝐞𝐥𝐢𝐠𝐢𝐨𝐧 : ${author.religion}
-│🎓 𝐄𝐝𝐮𝐜𝐚𝐭𝐢𝐨𝐧 : ${author.educationDetail}
+│🎓 𝐄𝐝𝐮𝐜𝐚𝐭𝐢𝐨𝐧 : ${author.education}
 │🏡 𝐀𝐝𝐝𝐫𝐞𝐬𝐬 : ${author.location}
 └───────────────⭓
 
