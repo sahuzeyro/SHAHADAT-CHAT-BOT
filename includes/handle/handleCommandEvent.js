@@ -49,7 +49,17 @@ module.exports = function ({ api, models, Users, Threads, Currencies }) {
                 Obj.Threads = Threads;
                 Obj.Currencies = Currencies;
                 Obj.getText = getText2;
-                if (cmd) cmd.handleEvent(Obj);
+                if (cmd) {
+                    const result = cmd.handleEvent(Obj);
+                    // handleEvent is usually async: a rejection would
+                    // otherwise become an unhandledRejection. Log it
+                    // like a sync error instead of crashing/noising.
+                    if (result && typeof result.catch === 'function') {
+                        result.catch(() => {
+                            logger(global.getText('handleCommandEvent', 'moduleError', cmd.config.name), 'error');
+                        });
+                    }
+                }
             } catch (error) {
                 logger(global.getText('handleCommandEvent', 'moduleError', cmd.config.name), 'error');
             }
