@@ -57,7 +57,6 @@ module.exports.handleEvent = async function ({ api, event }) {
     "bot er baccha": "আমার বাচ্চা তো তোমার গার্লফ্রেন্ডের পেটে..!!🌚⛏️",
     "tor nam ki": `MY NAME IS ─꯭─⃝‌‌${styleName(getBotName())}💖`,
     "pic de": "এন থেকে সর দুরে গিয়া মর😒",
-    "cudi": "এত চোদা চুদি করস কেনো..!🥱🌝🌚",
     "heda": "এতো রাগ শরীরের জন্য ভালো না 🥰",
     "lol": "ভাই তুই এত হাসিস না..!🌚🤣",
     "kire ki koros": "তোমার কথা ভাবতে ছি জানু 😚",
