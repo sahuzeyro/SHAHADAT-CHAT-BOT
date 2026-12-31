@@ -6,7 +6,6 @@ const config = require('../config.json');
 const package = require('../package.json');
 
 module.exports.getYoutube = async function(t, e, i) {
-    require("ytdl-core");
     const o = require("axios");
     if ("search" == e) {
       const e = require("youtube-search-api");
