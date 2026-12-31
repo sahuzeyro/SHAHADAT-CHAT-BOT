@@ -1,3 +1,5 @@
+const { getAuthor } = require("../../utils/author");
+
 module.exports.config = {
  name: "birthday",
  version: "1.0.0",
@@ -19,6 +21,8 @@ module.exports.run = async function ({ api, event, args }) {
  return api.sendMessage("আপনি কাকে শুভেচ্ছা জানাতে চান এমন একজন কে মেনশন করুন!😘", event.threadID);
  }
 
+ const author = getAuthor();
+
  const mention = Object.keys(event.mentions)[0];
  const name = event.mentions[mention].replace("@", "");
  const arraytag = [{ id: mention, tag: name }];
@@ -28,7 +32,7 @@ module.exports.run = async function ({ api, event, args }) {
  };
 
  
- sendMessage(`বস সাহু'র পক্ষ থেকে তোমাকে জন্মদিনের শুভেচ্ছা, @${name}!\n🎉HAPPY BIRTHDAY🎉`);
+ sendMessage(`বস ${author.nickName}'র পক্ষ থেকে তোমাকে জন্মদিনের শুভেচ্ছা, @${name}!\n🎉HAPPY BIRTHDAY🎉`);
  const messages = [
  { delay: 3000, msg: `আরো একটি বছর করলে তুমি পার। সুস্থ থাকো, ভালো থাকো এই কামনাই করি বার বার!\n🥰শুভ জন্মদিন🥰 @${name}` },
  { delay: 6000, msg: `আনন্দ উল্লাসে কাটে যেন তোমার প্রতিটি দিন, শুভেচ্ছা জানাই আজ তোমায়!\n🥰শুভ জন্মদিন😍 @${name}` },

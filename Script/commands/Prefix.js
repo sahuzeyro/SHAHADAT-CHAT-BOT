@@ -1,3 +1,5 @@
+const { getAuthor, styleName } = require("../../utils/author");
+
 module.exports.config = {
     name: "prefix",
     aliases: ["pref", "myprefix"],
@@ -44,6 +46,8 @@ module.exports.run = async function ({ api, event, Threads }) {
             global.config.botName ||
             "Messenger Chat Bot";
 
+        const author = getAuthor();
+
         const groupName =
             threadData?.threadInfo?.threadName ||
             "Unnamed Group";
@@ -56,7 +60,7 @@ module.exports.run = async function ({ api, event, Threads }) {
 🤖 𝗕𝗼𝘁 𝗡𝗮𝗺𝗲: ${botName}
 ➤ 𝗕𝗼𝘅 𝗣𝗿𝗲𝗳𝗶𝘅: ${prefix}
 ➤ 𝗕𝗼𝘅 𝗡𝗮𝗺𝗲: ${groupName}
-➤ 𝗔𝗱𝗺𝗶𝗻: 𝗦𝗛𝗔𝗛𝗔𝗗𝗔𝗧 𝗦𝗔𝗛𝗨
+➤ 𝗔𝗱𝗺𝗶𝗻: ${styleName(author.name, "sansBold")}
 
 💫 𝗧𝗵𝗮𝗻𝗸𝘀 𝗳𝗼𝗿 𝘂𝘀𝗶𝗻𝗴 ${botName} ❤️`;
 

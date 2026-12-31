@@ -31,6 +31,14 @@ module.exports.run = async function ({
 
   const config = require(configPath);
 
+  const { getAuthor, styleName, withoutScheme } = require("../../utils/author");
+
+  const author = getAuthor(config);
+
+  const facebookDisplay = author.uid
+    ? `facebook.com/${author.uid}`
+    : withoutScheme(author.facebook);
+
   const botName =
     config.BOTNAME ||
     config.botName ||
@@ -69,13 +77,13 @@ module.exports.run = async function ({
 
 ╭⭓ ⪩ 𝗢𝗪𝗡𝗘𝗥 𝗜𝗡𝗙𝗢 ⪨
 │
-├─ 👑 𝗡𝗮𝗺𝗲 : 𝐒𝐇𝐀𝐇𝐀𝐃𝐀𝐓 𝐒𝐀𝐇𝐔
+├─ 👑 𝗡𝗮𝗺𝗲 : ${styleName(author.name, "serifBold")}
 ├─ 📲 𝗙𝗮𝗰𝗲𝗯𝗼𝗼𝗸 :
-│ facebook.com/100044713412032
+│ ${facebookDisplay}
 ├─ 💌 𝗠𝗲𝘀𝘀𝗲𝗻𝗴𝗲𝗿 :
-│ m.me/100044713412032
+│ ${withoutScheme(author.messenger)}
 ├─ 📞 𝗪𝗵𝗮𝘁𝘀𝗀𝗩𝗵𝗔𝗽𝗽 :
-│ wa.me/+8801882333052
+│ ${withoutScheme(author.whatsapp)}
 ╰───────⭓
 
 ╭⭓ ⪩ 𝗔𝗖𝗧𝗜𝗩𝗜𝗧𝗜𝗘𝗦 ⪨
@@ -88,17 +96,17 @@ module.exports.run = async function ({
 ❤️ 𝗧𝗵𝗮𝗻𝗸𝘀 𝗳𝗼𝗿 𝘂𝘀𝗶𝗻𝗴 🌺
  😍${botName}😘`;
 
-  const imgLinks = [
-    "https://i.imgur.com/cwd64Av.jpeg",
-    "https://i.imgur.com/hPtliXo.jpeg",
-    "https://i.imgur.com/L7txp4M.jpeg",
-    "https://i.imgur.com/5dG8PS5.jpeg"
-  ];
+  const imgLinks = author.photos;
 
-  const imgLink =
-    imgLinks[
-      Math.floor(Math.random() * imgLinks.length)
-    ];
+  const imgLink = imgLinks.length
+    ? imgLinks[
+        Math.floor(Math.random() * imgLinks.length)
+      ]
+    : null;
+
+  if (!imgLink) {
+    return api.sendMessage({ body: msg }, threadID);
+  }
 
   const cacheDir = __dirname + "/cache";
 

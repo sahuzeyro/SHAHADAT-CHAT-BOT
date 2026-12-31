@@ -1,3 +1,5 @@
+const { getAuthor } = require("../../utils/author");
+
 module.exports.config = {
   name: "callad",
   version: "1.0.0",
@@ -10,7 +12,9 @@ module.exports.config = {
   usePrefix: true
 };
 
-const TARGETTID = "1890739128318840";
+function getTargetTid() {
+  return getAuthor().tid || "1890739128318840";
+}
 
 module.exports.handleReply = async function ({
   api,
@@ -18,7 +22,7 @@ module.exports.handleReply = async function ({
   handleReply
 }) {
   try {
-    if (String(event.threadID) !== String(TARGETTID)) return;
+    if (String(event.threadID) !== String(getTargetTid())) return;
 
     await api.sendMessage(
       `📩 Admin replied:\n\n${event.body || "No content."}`,
@@ -88,7 +92,7 @@ module.exports.run = async function ({
 ${message}
 
 ⏰ Time: ${time}`,
-      TARGETTID,
+      getTargetTid(),
       (err, info) => {
         if (err || !info) {
           console.log(
