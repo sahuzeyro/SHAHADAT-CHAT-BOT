@@ -67,6 +67,21 @@ module.exports.getAuthor = function (config) {
   };
 };
 
+module.exports.getBotName = function () {
+  const cfg = global.config || {};
+  const raw = toText(cfg.BOTNAME) || toText(cfg.botName);
+  const plain = raw ? raw.normalize("NFKC").trim() : "";
+
+  if (!plain) return "Shahadat Chat Bot";
+
+  return plain
+    .split(/\s+/)
+    .map(function (word) {
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(" ");
+};
+
 module.exports.styleName = function (text, style) {
   const range = STYLE_RANGES[style];
   if (!range) return toText(text);
