@@ -7,9 +7,6 @@
     "node": "22.x",
     "npm": ">=10.0.0 <13.0.0"
   },
-  "scripts": {
-    "start": "node Sahu.js"
-  },
   "repository": {
     "type": "git",
     "url": "https://gitlab.com/shahadat-sahu/SHAHADAT-CHAT-BOT.git"
