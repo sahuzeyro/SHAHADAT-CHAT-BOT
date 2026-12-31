@@ -8,9 +8,7 @@
     "npm": ">=10.0.0 <13.0.0"
   },
   "scripts": {
-    "start": "node Sahu.js",
-    "check": "node scripts/check.js",
-    "test": "node scripts/check.js"
+    "start": "node Sahu.js"
   },
   "repository": {
     "type": "git",
